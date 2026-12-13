@@ -1,0 +1,73 @@
+#veil{position:fixed;inset:0;z-index:90;visibility:hidden;background:#030407;display:grid;place-items:center;pointer-events:none}
+#veil svg{width:min(40vw,260px);aspect-ratio:200/106;fill:var(--accent)}
+
+/* ---------- the descent ---------- */
+#descent{height:560vh;padding:0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#04060a}
+#rocks{position:absolute;inset:0 0 -200px 0;opacity:.5;
+  background:repeating-linear-gradient(176deg,transparent 0 70px,rgba(var(--accent-rgb),.07) 70px 72px,transparent 72px 160px)}
+.wall{position:absolute;top:0;bottom:0;width:7vw;background:#010203}
+.wall.l{left:0;clip-path:polygon(0 0,45% 0,80% 12%,40% 26%,90% 41%,50% 58%,100% 72%,35% 86%,70% 100%,0 100%)}
+.wall.r{right:0;clip-path:polygon(100% 0,40% 0,70% 15%,10% 31%,60% 47%,20% 63%,75% 79%,30% 90%,55% 100%,100% 100%)}
+#shaft{position:absolute;left:0;right:0;top:0;height:600%;will-change:transform}
+.floor{height:calc(100% / 6);display:flex;align-items:center;padding:70px 17vw 20px 30vw;position:relative}
+.floor:nth-child(2){background:rgba(30,50,90,.16)}
+.floor:nth-child(3){background:rgba(45,35,95,.2)}
+.floor:nth-child(4){background:rgba(70,25,75,.2)}
+.floor:nth-child(5){background:rgba(85,25,40,.2)}
+.floor:nth-child(6){background:radial-gradient(ellipse at 60% 110%,rgba(var(--accent-rgb),.22),transparent 65%)}
+.floor::after{content:attr(data-word);position:absolute;right:9vw;bottom:2%;font:clamp(60px,13vw,200px)/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(var(--accent-rgb),.16);pointer-events:none;white-space:nowrap}
+.floor>div{max-width:560px;opacity:.12;transform:translateX(50px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.floor.lit>div{opacity:1;transform:none}
+.floor small{font:12px var(--mono);color:var(--accent);letter-spacing:3px;text-transform:uppercase}
+.floor h3{font-size:clamp(40px,6vw,78px);margin:4px 0 10px}
+.floor p{font-size:clamp(14px,1.5vw,18px)}
+.floor p.lives{color:var(--dim);font-size:14px;margin:12px 0 18px;border-left:2px solid var(--accent);padding-left:12px}
+.floor .btn{margin-top:6px}
+.art{position:absolute;right:14vw;top:50%;width:min(17vw,250px);aspect-ratio:1;margin-top:-125px;fill:none;stroke:var(--accent);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.art path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease}
+.floor.lit .art path{stroke-dashoffset:0}
+.floor.lit .art path:nth-child(2){transition-delay:.25s}
+.floor.lit .art path:nth-child(3){transition-delay:.5s}
+.floor.lit .art path:nth-child(4){transition-delay:.75s}
+@media (max-width:1100px){.art{display:none}}
+.rope{position:absolute;left:18vw;top:0;height:38%;width:2px;background:linear-gradient(rgba(var(--accent-rgb),.2),var(--accent))}
+#rider{position:absolute;left:18vw;top:38%;width:180px;margin-left:-90px;transform-origin:50% -300px;will-change:transform}
+#rider svg{display:block;width:100%;overflow:visible}
+#rider .rim{fill:var(--accent);stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
+#rider .ink{fill:#010203}
+#rider .cape{transform-origin:28px 42px;animation:flutter 2.3s ease-in-out infinite alternate}
+@keyframes flutter{to{transform:rotate(-9deg) scaleX(1.18)}}
+#gauge{position:absolute;right:2vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:12px;z-index:3}
+#gauge button{display:flex;align-items:center;gap:10px;font:11px var(--mono);color:var(--dim)}
+#gauge button::after{content:"";width:22px;height:2px;background:currentColor;transition:width .25s}
+#gauge button.on{color:var(--accent)}
+#gauge button.on::after{width:42px}
+#gauge p{font:34px var(--display);color:var(--accent)}
+#gauge p small{font:10px var(--mono);color:var(--dim);margin-left:4px}
+
+/* ---------- utility belt ---------- */
+.gadgets{min-height:0}
+.gadgets li{padding:0;border:0;background:none}
+.gadgets button{padding:11px 18px;font:13px var(--mono);border:1px solid var(--line);background:var(--panel);transition:transform .18s,background-color .18s,color .18s,border-color .18s;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.gadgets button:hover{transform:translateY(-4px)}
+.gadgets button.on{background:var(--accent);border-color:var(--accent);color:#07090d}
+.inspector{max-width:640px;margin:26px auto 0;padding:18px 22px;border:1px solid var(--line);background:var(--panel);text-align:center;min-height:112px}
+.inspector b{display:block;font:400 30px var(--display);letter-spacing:3px;color:var(--accent)}
+.inspector span{font-size:14px;color:var(--dim)}
+
+@media (max-width:900px){
+  .floor{padding:70px 24px 20px 92px}
+  .rope,#rider{left:46px}
+  #rider{width:96px;margin-left:-48px}
+  #gauge{top:auto;bottom:10px;right:14px;transform:none;flex-direction:row;align-items:center;gap:8px}
+  #gauge button{font-size:0;gap:0}
+  #gauge button::after{width:14px;height:4px}
+  #gauge button.on::after{width:28px}
+  #gauge p{font-size:24px;margin-left:6px}
+  .wall{display:none}
+  .floor::after{right:6px;font-size:54px;bottom:6%}
+  .gadgets button{padding:9px 12px;font-size:12px}
+}
+@media (max-height:620px){.floor h3{font-size:36px}.floor p.lives{margin:8px 0}}
