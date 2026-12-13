@@ -33,7 +33,9 @@ const FX = (() => {
   const canvas = $('#fx');
   let [ctx, w, h] = fit(canvas);
   let items = [], running = false, last = 0;
-  addEventListener('resize', () => { [ctx, w, h] = fit(canvas); });
+  /* Phones resize while scrolling, so the canvas is only rebuilt when something is about to be drawn on it. */
+  const refit = () => { if (canvas.clientWidth !== w || canvas.clientHeight !== h) [ctx, w, h] = fit(canvas); };
+  addEventListener('resize', () => { if (running) refit(); });
 
   function frame(t) {
     const dt = Math.min((t - last) / 16.67, 3);
@@ -46,7 +48,7 @@ const FX = (() => {
   function add(item) {
     if (calm) return;
     items.push(item);
-    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    if (!running) { refit(); running = true; last = performance.now(); requestAnimationFrame(frame); }
   }
   function spark(x, y) {
     const bits = Array.from({ length: 26 }, () => ({ x, y, vx: rand(-7, 7), vy: rand(-8, 4) }));
@@ -289,10 +291,12 @@ function decode(h) {
   if (calm || node.nodeType !== 3) return;
   const text = node.textContent, glyphs = 'ABCDEFGHJKLMNPRSTUVXZ0123456789#%';
   let n = 0;
+  h.style.height = `${h.offsetHeight}px`;       // wider random letters must not wrap and push the page down
+  h.style.overflow = 'hidden';
   const id = setInterval(() => {
     n += .6;
     node.textContent = [...text].map((ch, i) => i < n || ch === ' ' ? ch : glyphs[Math.random() * glyphs.length | 0]).join('');
-    if (n >= text.length) clearInterval(id);
+    if (n >= text.length) { clearInterval(id); h.style.height = h.style.overflow = ''; }
   }, 28);
 }
 

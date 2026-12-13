@@ -28,14 +28,13 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 /* ---------- the descent: scroll to rappel down the layers of a computer ---------- */
 (() => {
   const root = $('#descent'), shaft = $('#shaft'), rider = $('#rider'), rocks = $('#rocks');
-  const floors = $$('.floor', shaft), stops = $$('#gauge button');
+  const stage = $('.stage', root), floors = $$('.floor', shaft), stops = $$('#gauge button');
   const last = floors.length - 1;
   let shown = 0, goal = 0, raf = 0, active = -1;
 
-  const progress = () => {
-    const r = root.getBoundingClientRect();
-    return Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
-  };
+  /* Measured against the stage, not the window: a phone's window height changes as its address bar slides. */
+  const travel = () => root.offsetHeight - stage.offsetHeight;
+  const progress = () => Math.max(0, Math.min(1, -root.getBoundingClientRect().top / travel()));
   function paint() {
     const speed = goal - shown;
     shown = calm || Math.abs(speed) < .0004 ? goal : shown + speed * .12;
@@ -57,7 +56,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   kick();
   stops.forEach((s, i) => s.addEventListener('click', () => {
     const top = root.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: top + (root.offsetHeight - innerHeight) * i / last, behavior: calm ? 'auto' : 'smooth' });
+    scrollTo({ top: top + travel() * i / last, behavior: calm ? 'auto' : 'smooth' });
   }));
   $$('[data-open]', root).forEach(b => b.addEventListener('click', e => {
     openCase(b.dataset.open);
