@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janay Bhanushali · Low-Level Systems</title>
+<meta name="description" content="Janay Bhanushali: low-level systems, operating systems, computer architecture and parallel C++ and Rust.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 106'%3E%3Cpath fill='%23f5c518' d='M100 30L106 14L110 32C122 34 134 28 138 12C160 20 188 34 198 52C180 48 168 54 164 68C152 60 138 62 132 76C118 68 106 76 100 92C94 76 82 68 68 76C62 62 48 60 36 68C32 54 20 48 2 52C12 34 40 20 62 12C66 28 78 34 90 32L94 14Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" media="print" id="fonts" onload="this.media='all';this.dataset.ready=1">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap"><style>#loader,#veil{display:none!important}</style></noscript>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+#loader{position:fixed;inset:0;z-index:200;background:#030407;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font:12px Consolas,monospace;color:#8b95a9;transition:opacity .5s .25s,visibility .5s .25s}
+#loader .mark{position:relative;width:min(60vw,280px);aspect-ratio:200/106;transition:transform .7s cubic-bezier(.7,0,.3,1)}
+#loader svg{position:absolute;inset:0;width:100%;height:100%}
+#loader .ghost{fill:#12161f;stroke:#2a3040;stroke-width:1}
+#loader .lit{fill:#f5c518;clip-path:inset(100% 0 0 0);transition:clip-path .35s ease-out}
+#loader b{font:400 46px 'Bebas Neue',Impact,sans-serif;color:#e6e9f0;letter-spacing:4px;font-variant-numeric:tabular-nums}
+#loader.out{opacity:0;visibility:hidden}
+#loader.out .mark{transform:scale(9)}
+</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cave.css">
+<link rel="stylesheet" href="evidence.css">
+</head>
+<body>
+<div id="loader" role="status" aria-label="Loading">
+  <div class="mark">
+    <svg viewBox="0 0 200 106" aria-hidden="true"><path class="ghost" d="M100 30L106 14L110 32C122 34 134 28 138 12C160 20 188 34 198 52C180 48 168 54 164 68C152 60 138 62 132 76C118 68 106 76 100 92C94 76 82 68 68 76C62 62 48 60 36 68C32 54 20 48 2 52C12 34 40 20 62 12C66 28 78 34 90 32L94 14Z"/></svg>
+    <svg viewBox="0 0 200 106" aria-hidden="true" class="lit"><path d="M100 30L106 14L110 32C122 34 134 28 138 12C160 20 188 34 198 52C180 48 168 54 164 68C152 60 138 62 132 76C118 68 106 76 100 92C94 76 82 68 68 76C62 62 48 60 36 68C32 54 20 48 2 52C12 34 40 20 62 12C66 28 78 34 90 32L94 14Z"/></svg>
+  </div>
+  <b id="pct">0%</b>
+  <span id="stage">Powering up the cave</span>
+</div>
+<script>
+/* Progress follows real milestones: page parsed, scripts run, fonts ready, everything loaded. */
+(function () {
+  var box = document.getElementById('loader'), lit = box.querySelector('.lit'), pct = document.getElementById('pct');
+  var target = 12, shown = 0, done = false, t0 = Date.now(), seen = false;
+  try { seen = sessionStorage.getItem('seen') === '1'; } catch (e) {}
+  function step(value, text) { target = Math.max(target, value); if (text) document.getElementById('stage').textContent = text; }
+  function finish() {
+    if (done) return;
+    done = true;
+    box.classList.add('out');
+    try { sessionStorage.setItem('seen', '1'); } catch (e) {}
+    setTimeout(function () { box.remove(); }, 900);
+  }
+  var timer = setInterval(function () {
+    shown = Math.min(target, shown + Math.max(1, (target - shown) * .18));
+    pct.textContent = Math.round(shown) + '%';
+    lit.style.clipPath = 'inset(' + (100 - shown) + '% 0 0 0)';
+    if (shown >= 100 && Date.now() - t0 > (seen ? 150 : 900)) { clearInterval(timer); finish(); }
+  }, 30);
+  document.addEventListener('DOMContentLoaded', function () { step(55, 'Lighting the signal'); });
+  addEventListener('load', function () {
+    step(80, 'Loading typefaces');
+    var fonts = document.fonts ? Promise.all([document.fonts.load("20px 'Bebas Neue'"), document.fonts.load("16px Inter")]) : Promise.resolve();
+    fonts.then(function () { step(100, 'Signal online'); }, function () { step(100, 'Signal online'); });
+  });
+  box.addEventListener('click', finish);
+  setTimeout(finish, 6000);   // never trap a visitor on a slow connection
+})();
+</script>
+<div id="veil" aria-hidden="true"><svg><use href="#bat"/></svg></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bat" viewBox="0 0 200 106"><path d="M100 30L106 14L110 32C122 34 134 28 138 12C160 20 188 34 198 52C180 48 168 54 164 68C152 60 138 62 132 76C118 68 106 76 100 92C94 76 82 68 68 76C62 62 48 60 36 68C32 54 20 48 2 52C12 34 40 20 62 12C66 28 78 34 90 32L94 14Z"/></symbol>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="#top" aria-label="Janay Bhanushali, back to top"><span class="emblem"><svg><use href="#bat"/></svg></span><span class="who"><b>Janay Bhanushali</b><small>Low-level systems</small></span></a>
+  <nav>
+    <a href="#about">Start here</a>
+    <a href="#descent">The descent</a>
+    <a href="#cases">Projects</a>
+    <a href="#locker">Code</a>
+    <a href="#signal">Contact</a>
+  </nav>
+  <button id="detective" aria-pressed="false" title="Shows where each project falls short. Shortcut: D">Detective<span class="long"> mode</span> <kbd>D</kbd></button>
+  <button id="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+</header>
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status"></div>
+
+<main id="top">
+
+<section class="hero">
+  <canvas id="gotham" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="kicker">Computer science student · IIIT Naya Raipur</p>
+    <h1>JANAY<br>BHANUSHALI</h1>
+    <p class="role">I love <span id="rot">low-level systems</span></p>
+    <p class="lead">Operating systems, memory, processors and parallel code: the layers underneath every app, and how to make them fast and correct.</p>
+    <div class="actions">
+      <a class="btn gold" href="#about">Start here</a>
+      <a class="btn" href="#descent">Descend into the cave</a>
+    </div>
+  </div>
+  <p class="hint">Move to aim the signal · Click the sky to throw a batarang</p>
+</section>
+
+<div class="ticker" aria-hidden="true"><div><span>Low-level systems</span><span>Operating systems</span><span>Computer architecture</span><span>Memory</span><span>Parallel computing</span><span>C++</span><span>Rust</span><span>Performance</span><span>Low-level systems</span><span>Operating systems</span><span>Computer architecture</span><span>Memory</span><span>Parallel computing</span><span>C++</span><span>Rust</span><span>Performance</span></div></div>
+
+<section id="about">
+  <h2><span>00</span> Start here</h2>
+  <p class="sub">No computer science background needed. Here is the whole site in one minute.</p>
+  <div class="trio">
+    <div class="tilt glow hud"><small>Who</small><b>A third-year B.Tech student</b><span>Computer Science at IIIT Naya Raipur, and a former remote research intern at IIT Madras.</span></div>
+    <div class="tilt glow hud"><small>What</small><b>Low-level systems</b><span>Operating systems, memory, processor architecture and parallel code, mostly in C++ and Rust.</span></div>
+    <div class="tilt glow hud"><small>Looking for</small><b>Summer 2027 internships</b><span>In systems software, operating systems, high-performance computing and performance work.</span></div>
+  </div>
+  <div class="guide">
+    <p><b>Each project is a “case file”.</b> It starts with the problem in everyday words.</p>
+    <p><b>Every claim has evidence.</b> Real output, measured numbers and actual code sit next to each project.</p>
+    <p><b>Dotted words explain themselves.</b> Try one: <span class="term" tabindex="0" data-tip="The independent processors inside one chip. They can work at the same time.">cores</span>.</p>
+    <p><b>Detective mode</b> (top of the page, or key D) reveals where each project falls short.</p>
+  </div>
+</section>
+
+<section class="stats" aria-label="Highlights">
+  <div><b data-count="0.18" data-dec="2">0.18</b><i>%</i><h4>cheaper delivery routes</h4><p>than a leading solver on a million-customer map, using 4 cores to its 1</p></div>
+  <div><b data-count="1200">1200</b><i>+</i><h4>checked test runs</h4><p>behind the routing research</p></div>
+  <div><b data-count="9">9</b><h4>hidden bugs fixed</h4><p>in a program running many threads at once</p></div>
+  <div><b data-count="118">118</b><i>ns</i><h4>to hand data between cores</h4><p>typical time through my queue, in billionths of a second</p></div>
+</section>
+
+<section id="descent" aria-label="The layers of a computer">
+  <div class="stage">
+    <div id="rocks"></div>
+    <div id="shaft"><div class="floor" data-word="SURFACE"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M14 24H86V78H14Z"/><path pathLength="1" d="M14 36H86"/><path pathLength="1" d="M22 30h2M30 30h2M38 30h2"/><path pathLength="1" d="M24 48H56M24 58H70M24 68H46"/></svg><div><small>Level 0 · Street level</small><h3>The apps you see</h3><p>Maps, games, chat. Each one stands on layers of machinery that you never see.</p><p class="lives">Keep scrolling to climb down into them.</p></div></div><div class="floor" data-word="LOGIC"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M18 78L28 30L52 46L82 18L74 66L88 80"/><path pathLength="1" d="M50 62L18 78M50 62L52 46M50 62L74 66"/><path pathLength="1" d="M46 58h8v8h-8z"/></svg><div><small>Level 1 · Algorithms</small><h3>Too many choices</h3><p>Some problems have more possible answers than any computer could try. The method decides how good an answer you get before time runs out.</p><p class="lives">Project: <b>Parallel CVRP Solver</b>, planning routes for a million customers.</p><button class="btn" data-open="cvrp">Open the case →</button></div></div><div class="floor" data-word="THREADS"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22 12C34 30 10 46 22 62S10 80 22 90"/><path pathLength="1" d="M50 12C62 30 38 46 50 62S38 80 50 90"/><path pathLength="1" d="M78 12C90 30 66 46 78 62S66 80 78 90"/><path pathLength="1" d="M14 50H88"/></svg><div><small>Level 2 · Parallel code</small><h3>Many workers at once</h3><p>Programs split work across processor cores. Sharing data carelessly breaks them silently.</p><p class="lives">Project: <b>parMDS Debugging</b>, fixing races and crashes in a parallel solver.</p><button class="btn" data-open="mds">Open the case →</button></div></div><div class="floor" data-word="KERNEL"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M12 20H38V80H12Z"/><path pathLength="1" d="M62 20H88V80H62Z"/><path pathLength="1" d="M12 35H38M12 50H38M12 65H38M62 35H88M62 50H88M62 65H88"/><path pathLength="1" d="M38 28C52 28 48 58 62 58M38 58C52 58 48 28 62 28"/></svg><div><small>Level 3 · Operating system</small><h3>Who gets which memory</h3><p>The operating system gives every program its own private view of memory.</p><p class="lives">Project: <b>Multi-Core TLB Simulator</b>, modelling how addresses get translated.</p><button class="btn" data-open="tlb">Open the case →</button></div></div><div class="floor" data-word="SILICON"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M28 28H72V72H28Z"/><path pathLength="1" d="M40 40H60V60H40Z"/><path pathLength="1" d="M36 28V14M50 28V14M64 28V14M36 86V72M50 86V72M64 86V72"/><path pathLength="1" d="M28 36H14M28 50H14M28 64H14M86 36H72M86 50H72M86 64H72"/></svg><div><small>Level 4 · Processor</small><h3>Cores and caches</h3><p>Down here, data moves between cores in small 64-byte blocks, and layout decides speed.</p><p class="lives">Projects: <b>MPMC Ring Buffer</b>, a queue that passes items from core to core, and the <b>NASDAQ Order Book</b> that runs on it.</p><button class="btn" data-open="queue">Open the case →</button></div></div><div class="floor" data-word="BATCAVE"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 34L53 27L55 35C61 36 67 33 69 25C80 29 94 36 99 45C90 43 84 46 82 53C76 49 69 50 66 57C59 53 53 57 50 65C47 57 41 53 34 57C31 50 24 49 18 53C16 46 10 43 1 45C6 36 20 29 31 25C33 33 39 36 45 35L47 27Z"/></svg><div><small>Bottom of the cave</small><h3>This is where I work</h3><p>Close to the machine, where answers come from measuring, not guessing.</p><p class="lives">Five projects live down here, each with its evidence.</p><button class="btn gold" data-open="cvrp">See the projects →</button></div></div></div>
+    <div class="wall l"></div><div class="wall r"></div>
+    <div class="rope"></div>
+    <div id="rider"><svg viewBox="-60 0 120 140" aria-hidden="true"><g class="rim"><path class="cape" d="M30 40C50 50 58 82 59 132Q50 116 41 128Q35 110 20 118C28 94 22 64 24 44Z"/><path d="M20 82L9 106L20 128L31 130L29 123L25 122L20 106L31 90Z"/><path d="M29 80L45 98L38 126L50 130L50 124L45 122L55 97L39 78Z"/><path d="M13 40L40 38L38 62L34 84L19 84L16 60Z"/><path d="M38 41L50 62L40 78L34 73L42 62L33 50Z"/><path d="M-5 9L5 3L24 38L14 46Z"/><circle cx="0" cy="6" r="6"/><path d="M20 40L21 30L20 12L26 21Q28 20 31 21L37 12L36 30L37 40Z"/></g><g class="ink"><path class="cape" d="M30 40C50 50 58 82 59 132Q50 116 41 128Q35 110 20 118C28 94 22 64 24 44Z"/><path d="M20 82L9 106L20 128L31 130L29 123L25 122L20 106L31 90Z"/><path d="M29 80L45 98L38 126L50 130L50 124L45 122L55 97L39 78Z"/><path d="M13 40L40 38L38 62L34 84L19 84L16 60Z"/><path d="M38 41L50 62L40 78L34 73L42 62L33 50Z"/><path d="M-5 9L5 3L24 38L14 46Z"/><circle cx="0" cy="6" r="6"/><path d="M20 40L21 30L20 12L26 21Q28 20 31 21L37 12L36 30L37 40Z"/></g></svg></div>
+    <div id="gauge"><button>Apps</button><button>Algorithms</button><button>Parallel code</button><button>Operating system</button><button>Processor</button><button>Batcave</button><p><span id="depth">0</span><small>m down</small></p></div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2><span>01</span> Case files</h2>
+  <p class="sub">Five projects: what each one solves, and the evidence behind it.</p>
+  <div class="tabs" role="tablist"><button role="tab" class="glow" aria-selected="true" data-case="cvrp"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38L14 14L30 22L40 8M30 22L36 38L8 38"/><circle cx="14" cy="14" r="3"/><circle cx="40" cy="8" r="3"/><circle cx="36" cy="38" r="3"/><circle cx="8" cy="38" r="3"/></svg><small>Case 001</small><b>Parallel CVRP Solver</b><span>Delivery routes for a million customers</span></button><button role="tab" class="glow" aria-selected="false" data-case="book"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8v32M24 12v28M36 6v34"/><rect x="8" y="16" width="8" height="14"/><rect x="20" y="20" width="8" height="10"/><rect x="32" y="12" width="8" height="18"/></svg><small>Case 002</small><b>NASDAQ Order Book</b><span>A day of the stock market in C++20</span></button><button role="tab" class="glow" aria-selected="false" data-case="queue"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" stroke-dasharray="8 4.6"/><path d="M24 17v14M17 24h14"/></svg><small>Case 003</small><b>MPMC Ring Buffer</b><span>C++20 hand-off between cores</span></button><button role="tab" class="glow" aria-selected="false" data-case="tlb"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30"/><path d="M9 19h30M9 29h30M19 9v30"/></svg><small>Case 004</small><b>Multi-Core TLB Simulator</b><span>Rust model of address lookup</span></button><button role="tab" class="glow" aria-selected="false" data-case="mds"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="10" ry="13"/><path d="M24 14V40M14 22L6 18M14 28H5M15 34L8 40M34 22L42 18M34 28H43M33 34L40 40M19 15L15 8M29 15L33 8"/></svg><small>Case 005</small><b>parMDS Debugging</b><span>Nine bugs in parallel C++</span></button></div>
+  
+  <article class="case active" id="case-cvrp">
+    <div class="brief">
+      <p class="meta">Research internship · IIT Madras, with Prof. Rupesh Nasre · Apr to Sep 2026 · C++</p>
+      <h3>Parallel CVRP Solver</h3><p class="tagline">Planning delivery routes for a million customers</p>
+      <div class="plain glow"><small>The problem, in plain words</small><p>A warehouse has trucks of limited size and a huge number of customers. Which truck visits whom, and in what order, so that the total driving is as small as possible?</p><p class="analogy">There are far too many possibilities to try them all, so programs search for good answers against the clock. This is the capacitated vehicle routing problem (CVRP).</p></div>
+      <h4>What I did</h4>
+      <ol class="how"><li><b>Split the map</b><span>Cut it into regions of nearby customers, using a space-filling curve (a line that snakes through every area).</span></li><li><b>Improve all regions at once</b><span>Each processor core takes a region and keeps rearranging its routes to shorten them.</span></li><li><b>Heal the borders</b><span>Splitting leaves clumsy routes where regions meet, so a second parallel pass repairs the seams, followed by a final polish.</span></li></ol>
+      <h4>What came out of it</h4>
+      <div class="results"><div class="glow"><b>0.18% cheaper</b><span>routes than <span class="term" tabindex="0" data-tip="A leading published solver for huge routing problems.">FILO2</span> on a 1,000,000-customer map of Lazio, Italy, in all 10 <span class="term" tabindex="0" data-tip="The solver makes random choices, so each test is repeated with different random seeds to rule out luck.">repeat runs</span>, at matched time. Mine used 4 <span class="term" tabindex="0" data-tip="The independent processors inside one chip. They can work at the same time.">cores</span>, FILO2 used 1.</span></div><div class="glow"><b>27% less time</b><span>to reach the same route cost as FILO2, in a separate 3-run test (219 s against 301 s).</span></div><div class="glow"><b>34 maps</b><span>from the public CVRPLIB test set, 5 runs each, with route costs re-checked independently.</span></div></div>
+      <p class="why"><b>Why it matters:</b> at this scale a fraction of a percent is a lot of fuel and driver time.</p>
+      <p class="evidence"><b>Where it falls short:</b> in a wider test on all 20 of FILO2’s Italian maps, with one configuration, mine was ahead on 4 large ones (600,000 to 1,000,000 customers) and behind on the other 16 by up to 1.1%. The gap closely follows how many extra routes it uses. FILO2x, the newer parallel version of FILO2, is roughly level with mine on Lazio and ahead elsewhere. Many of the route-improving moves are ported from FILO2.</p>
+      <div class="actions"><a class="btn" href="https://github.com/Janay05/cvrp-research" target="_blank" rel="noopener">Code: cvrp-research ↗</a><a class="btn" href="https://github.com/Janay05/Partitioned-Hgs" target="_blank" rel="noopener">First attempt: Partitioned-HGS ↗</a></div>
+    </div>
+    <div class="side"><div class="evidence-panel hud"><p class="demo-kicker">The evidence</p><div class="views" role="tablist"><button role="tab" aria-selected="true" data-view="map">Real routes</button><button role="tab" aria-selected="false" data-view="seeds">Against FILO2</button></div><div class="view active" data-view="map"><p class="lede">This is actual output from my solver: delivery routes for <b>about 20,000 customers</b> in Valle d'Aosta, Italy. Each colour is one truck; the faint lines are its drive to and from the warehouse (the bat).</p>
+      <div class="mapwrap loading"><canvas id="map" role="img" aria-label="802 delivery routes computed by the solver"></canvas></div>
+      <p class="readout" id="mapInfo" aria-live="polite">Loading the routes…</p>
+      <div class="actions"><button class="btn" id="zoom">Zoom in 5×</button><button class="btn" id="showAll" hidden>Show all routes</button></div>
+      <div class="facts"><div><b>802</b><span>routes</span></div><div><b>19,999</b><span>customers served</span></div><div><b>86 s</b><span>solve time</span></div><div><b>21,748,569</b><span>total cost</span></div></div><p class="source">Run on my laptop (WSL), 8 Dec 2026, seed 1, 2 threads. Checked with the repo's verifier: every customer visited once, no truck over capacity, cost recomputed and matching. On this map my solver ties FILO2 only when tuned for it; its wins are on larger maps.</p></div><div class="view" data-view="seeds"><p class="lede">Ten separate runs on <b>one million customers</b> (Lazio). Lower is cheaper. My solver finishes below FILO2 <b>every time</b>.</p>
+      <div class="key"><span><i class="mine"></i>My solver</span><span><i></i>FILO2</span><span>Run number along the bottom</span></div>
+      <div id="seeds"></div>
+      <div class="facts"><div><b>0.183%</b><span>cheaper on average</span></div><div><b>10 / 10</b><span>runs won</span></div><div><b>−16.4</b><span>paired t score</span></div><div><b>4 vs 1</b><span>cores used</span></div></div><p class="source">The cost axis is zoomed in: the whole gap is under 0.25%. Mine took about 230 s on 4 cores, FILO2 220 s on 1 core. From results/bench/lazio_final_10seed and filo2_lazio_final_10seed.</p></div></div><button class="next" data-next="book">Next project: NASDAQ Order Book →</button></div>
+  </article>
+  <article class="case" id="case-book">
+    <div class="brief">
+      <p class="meta">Personal project · Dec 2026 · C++20</p>
+      <h3>NASDAQ Order Book</h3><p class="tagline">Replaying a whole day of the stock market</p>
+      <div class="plain glow"><small>The problem, in plain words</small><p>A stock exchange publishes every order as it happens: someone wants to buy 100 shares at this price, that order was cancelled, those shares traded. From that stream you can rebuild the <span class="term" tabindex="0" data-tip="For each stock, the list of everyone waiting to buy or sell, sorted by price. The best price on each side is what you see quoted.">order book</span> of every stock. Trading firms do this constantly, and it has to be both exact and fast.</p><p class="analogy">Picture an auction house where a clerk reads out every bid, change and sale for 8,000 items at once, hundreds of millions of times a day. You keep the up-to-date list for each item from the announcements alone, and one mistake stays wrong for the rest of the day.</p></div>
+      <h4>What I did</h4>
+      <ol class="how"><li><b>Read NASDAQ’s real feed</b><span>A full trading day in the exchange’s own binary format (ITCH 5.0), as published for 30 January 2019.</span></li><li><b>Wrote a second, simple book to check the fast one</b><span>It decodes the data separately and is built for clarity, not speed. The two must agree after every message.</span></li><li><b>Split the work across cores</b><span>One thread reads the feed and hands each stock’s messages to one of several book threads, through the queue from case 003.</span></li></ol>
+      <h4>What came out of it</h4>
+      <div class="results"><div class="glow"><b>368 million</b><span>messages in the day. None were rejected, and the best prices matched the checking book after every one.</span></div><div class="glow"><b>15 million</b><span>messages per second on one core. A typical message takes 108 billionths of a second.</span></div><div class="glow"><b>60 million</b><span>per second with six book threads, with exactly the same final books.</span></div></div>
+      <p class="why"><b>Why it matters:</b> this is the first thing every trading system does with market data, and getting it wrong means trading on prices that do not exist.</p>
+      <p class="evidence"><b>Where it falls short:</b> it replays a recorded file from memory, not a live network feed, and the speed figures cover the morning only (74 million messages), because the full day does not fit in memory here. It only rebuilds books; there is no trading logic.</p>
+      <div class="actions"><a class="btn" href="https://github.com/Janay05/itch-book" target="_blank" rel="noopener">Code: itch-book ↗</a></div>
+    </div>
+    <div class="side"><div class="evidence-panel hud"><p class="demo-kicker">The evidence</p><div class="views" role="tablist"><button role="tab" aria-selected="true" data-view="checks">Checks</button><button role="tab" aria-selected="false" data-view="threads">More threads</button><button role="tab" aria-selected="false" data-view="slots">Queue slots</button></div><div class="view active" data-view="checks"><p class="lede">How the fast book was checked against the simple one over the whole day.</p>
+      <table id="bookTable"><tr><th>Check</th><th>Result</th></tr><tr><td>Messages read</td><td>368,366,634</td></tr><tr><td>Rejected as impossible</td><td>0</td></tr><tr><td>Best price differs from the checking book, after any message</td><td>0</td></tr><tr><td>Stocks whose full book differs at 13:17, mid-session</td><td>0 of 8,695</td></tr><tr><td>Final books, 1 thread vs 6 threads</td><td>identical</td></tr><tr><td>A planted bug in the fast decoder</td><td>caught: 1.5M mismatches in the first 50 MB</td></tr></table>
+      <p class="source">From results/20190130-fullday in the repo. The 13:17 check exists because by the close every order has left the book, so comparing at the end alone would prove little.</p></div><div class="view" data-view="threads"><p class="lede">Messages per second, in millions, with one reading thread and more book threads. <b>Longer is better.</b></p>
+      <div id="bookBars"></div><p class="source">Median of 5 runs, morning data (74 million messages) preloaded in memory. i7-14700HX under WSL2. From the README of the repo.</p></div><div class="view" data-view="slots"><p class="lede">With one book thread, the hand-off between threads was the cost. Most of it came from my queue’s 64-byte slots, each holding an 8-byte pointer. <b>Longer is better.</b></p>
+      <div id="slotBars"></div><p class="source">Millions of messages per second, one book thread, median of 5 runs. The one-way queue is a simpler design that only allows one sender and one receiver.</p></div></div><button class="next" data-next="queue">Next project: MPMC Ring Buffer →</button></div>
+  </article>
+
+  <article class="case" id="case-queue">
+    <div class="brief">
+      <p class="meta">Personal project · C++20</p>
+      <h3>Bounded MPMC Ring Buffer</h3><p class="tagline">A very fast hand-off inside a program</p>
+      <div class="plain glow"><small>The problem, in plain words</small><p>Some parts of a program create work and others carry it out, all at the same time on different <span class="term" tabindex="0" data-tip="The independent processors inside one chip. They can work at the same time.">cores</span>. They need a place to pass items over without tripping on each other.</p><p class="analogy">Picture a round sushi belt with 8 plates: chefs put dishes on, diners take them off, and nobody may grab a half-made dish. Programmers call it a ring buffer, or a bounded multi-producer multi-consumer (MPMC) queue.</p></div>
+      <h4>What I did</h4>
+      <ol class="how"><li><b>A circle of fixed slots</b><span>At the end it wraps around to the start, so no new memory is needed while running.</span></li><li><b>Each slot tracks its turn</b><span>A small counter says whether it is ready to be written or read, so no single <span class="term" tabindex="0" data-tip="A rule that only one worker may touch something at a time. Safe, but others must wait.">lock</span> guards the whole queue. The design is Dmitry Vyukov’s.</span></li><li><b>Measured it honestly</b><span>Compared against well-known queues on the same machine, including the cases where mine loses.</span></li></ol>
+      <h4>What came out of it</h4>
+      <div class="results"><div class="glow"><b>118 ns</b><span>typical time for an item to get from one core to another. A nanosecond is a billionth of a second.</span></div><div class="glow"><b>6 to 9×</b><span>more items per second under heavy competition, by making a thread that loses a race wait briefly before retrying.</span></div><div class="glow"><b>~360 million</b><span>items per second when handing over 32 at a time, against 211 to 256 million for the popular moodycamel queue.</span></div></div>
+      <p class="why"><b>Why it matters:</b> trading, audio and networking software pass data like this millions of times a second. My NASDAQ order book (case 002) uses it to spread a day of market data over six cores.</p>
+      <p class="evidence"><b>Where it falls short:</b> if a producer pauses halfway, consumers behind it must wait, so it is not strictly “lock-free”. Single items travel 30 to 35 ns slower than in rigtorp's queue, and moodycamel is far faster when many threads compete.</p>
+      <div class="actions"><a class="btn" href="https://github.com/Janay05/Lock-Free-MPMC-Ring-Buffer" target="_blank" rel="noopener">Code: MPMC ring buffer ↗</a></div>
+    </div>
+    <div class="side"><div class="evidence-panel hud"><p class="demo-kicker">The evidence</p><div class="views" role="tablist"><button role="tab" aria-selected="true" data-view="latency">Latency</button><button role="tab" aria-selected="false" data-view="contention">Under load</button><button role="tab" aria-selected="false" data-view="code">The code</button></div><div class="view active" data-view="latency"><p class="lede">Time for one item to travel from one core to another, in nanoseconds. <b>Shorter is better.</b></p>
+      <div class="toggle-row" id="percentile"><button aria-pressed="true">Typical (p50)</button><button aria-pressed="false">Slow 1% (p99)</button><button aria-pressed="false">Slow 0.1% (p99.9)</button></div>
+      <div id="latency"></div>
+      <p class="lede">My queue sits in the middle: well ahead of a locked queue and moodycamel, behind both rigtorp queues.</p><p class="source">i7-14700HX, Windows 11, GCC 13.1, threads pinned. Two sessions shown as first / second. From benchmarks/results in the repo.</p></div><div class="view" data-view="contention"><p class="lede">With 4 threads adding and 4 taking, threads collide. Drag to let the loser of a collision wait longer before retrying. <b>Longer bar = more items per second.</b></p>
+      <label class="dial">Longest pause allowed: <b id="capOut">1</b><input type="range" id="cap" min="0" max="5" value="0" step="1"></label>
+      <div id="bars"></div><p class="source">Millions of items per second, two sessions. The default is 1 because the effect of long pauses on delay and fairness is not yet measured.</p></div><div class="view" data-view="code"><p class="lede">The heart of the queue: how a producer adds an item without a mutex.</p>
+      <pre>std::size_t seq = slot-&gt;sequence.load(std::memory_order_acquire);   // [1]
+intptr_t diff = static_cast&lt;intptr_t&gt;(seq) - static_cast&lt;intptr_t&gt;(pos);
+
+if (diff == 0) {
+  if (head_.compare_exchange_weak(pos, pos + 1,                    // [2]
+          std::memory_order_relaxed, std::memory_order_relaxed)) {
+    slot-&gt;data() = std::forward&lt;U&gt;(item);
+    slot-&gt;sequence.store(pos + 1, std::memory_order_release);      // [3]
+    return true;
+  }
+  backoff.pause();                                                 // [4]
+}</pre>
+      <ol class="steps-key"><li>Read the slot's turn counter to see if it is free.</li><li>Claim the slot with compare-and-swap, so only one producer wins it.</li><li>Write the item, then publish it so a consumer may read it.</li><li>Lost the race? Pause before retrying.</li></ol><p class="source">Abridged from include/mpmc/ring_buffer.hpp, try_enqueue.</p></div></div><button class="next" data-next="tlb">Next project: Multi-Core TLB Simulator →</button></div>
+  </article>
+  <article class="case" id="case-tlb">
+    <div class="brief">
+      <p class="meta">Personal project · Rust</p>
+      <h3>Multi-Core TLB Simulator</h3><p class="tagline">How a processor remembers where data lives</p>
+      <div class="plain glow"><small>The problem, in plain words</small><p>Programs use “virtual” addresses. Before every read or write, the processor must translate one into a real memory location, and looking it up in the full table is slow.</p><p class="analogy">So it keeps a tiny cheat sheet of recent translations, called the TLB (translation lookaside buffer). Found on the sheet: a fast “hit”. Not found: a slow “miss”.</p></div>
+      <h4>What I did</h4>
+      <ol class="how"><li><b>Built a simulator</b><span>It replays recordings of a program's memory use through several cores, each with its own cheat sheets.</span></li><li><b>Tried labelling entries</b><span>With <span class="term" tabindex="0" data-tip="Address-space ID: a tag on each remembered address saying which program it belongs to.">ASID labels</span>, switching between programs no longer means wiping the sheet.</span></li><li><b>Tried bigger pages</b><span>One entry can cover a 2 MB block instead of 4 KB, so the sheet reaches much further.</span></li></ol>
+      <h4>What came out of it</h4>
+      <div class="results"><div class="glow"><b>81–84%</b><span>less time spent translating addresses with big pages, for real recorded programs that jump around memory.</span></div><div class="glow"><b>54 MB</b><span>of 62 MB in big pages never used by a sparse program. It got the same speed-up, paid for in memory.</span></div><div class="glow"><b>48% → 0.1%</b><span>what labels save, from a program switch every 100 accesses down to a realistic one every million.</span></div></div>
+      <p class="why"><b>Why it matters:</b> operating systems make exactly these choices, and they affect every program you run.</p>
+      <p class="evidence"><b>Where it falls short:</b> this is a model, not a hardware measurement. Every slow lookup is charged a flat 200 cycles. An earlier version of these results was wrong: a bug and an unrealistic switch rate inflated them, and I replaced them with these. On the real CPU, big pages helped in the same order but by less (9% for random lookups), and made the sparse program 4× slower through a cache effect the model cannot see.</p>
+      <div class="actions"><a class="btn" href="https://github.com/Janay05/Tlb-simulator" target="_blank" rel="noopener">Code: TLB simulator ↗</a></div>
+    </div>
+    <div class="side"><div class="evidence-panel hud"><p class="demo-kicker">The evidence</p><div class="views" role="tablist"><button role="tab" aria-selected="true" data-view="asid">Labels on vs off</button><button role="tab" aria-selected="false" data-view="thp">Big pages</button></div><div class="view active" data-view="asid"><p class="lede">Labelling each entry with its program (ASID) means a program switch no longer wipes the cheat sheet. How much that saves depends on how often programs switch. <b>Longer bar: bigger saving.</b></p>
+      <div id="asidBars"></div><p class="source">Translation cost saved by labels, 4 simulated cores, mean of 5 seeds per interval. From results/data/asid_sweep.csv in the repo. Model results, not hardware measurements.</p></div><div class="view" data-view="thp"><p class="lede">Memory recordings of four real C programs (Valgrind), replayed with and without 2 MB pages. Big pages help most when a program jumps around, and can waste memory when it touches little of what it reserves.</p>
+      <table id="thpTable"></table>
+      <p class="source">Promotion threshold 64. From results/data/thp_sweep.csv in the repo. Average cycles per access, where 1 means every lookup hit.</p></div></div><button class="next" data-next="mds">Next project: parMDS Debugging →</button></div>
+  </article>
+  <article class="case" id="case-mds">
+    <div class="brief">
+      <p class="meta">Bug hunting and speedups · C++ with OpenMP</p>
+      <h3>parMDS: Debugging and Optimisation</h3><p class="tagline">Fixing a program that quietly lost answers</p>
+      <div class="plain glow"><small>The problem, in plain words</small><p>parMDS is a research program that uses many <span class="term" tabindex="0" data-tip="Separate streams of work inside one program, running side by side.">threads</span> to search for delivery routes. When threads share data carelessly, results go wrong without any error message.</p><p class="analogy">Imagine two people updating one scoreboard. Both read the old score, both decide to overwrite it, and whoever writes last wins, even with the worse result. This is a race condition.</p></div>
+      <h4>What I did</h4>
+      <ol class="how"><li><b>Fixed races</b><span>Threads were changing shared data at the same moment, including the best-answer scoreboard.</span></li><li><b>Fixed crashes</b><span>A shared list that corrupted memory, and a function that called itself so deeply it crashed past 6,000 locations.</span></li><li><b>Found a silent shortfall</b><span>A loop that did only 5,000 of its 100,000 search attempts.</span></li></ol>
+      <h4>What came out of it</h4>
+      <div class="results"><div class="glow"><b>9 bugs</b><span>of concurrency and memory fixed.</span></div><div class="glow"><b>20× more</b><span>search attempts actually run once the loop was corrected (5,000 to 100,000).</span></div><div class="glow"><b>3 speedups</b><span>that left the cost of the answers unchanged.</span></div></div>
+      <p class="why"><b>Why it matters:</b> fast code that gives wrong answers is worse than slow code.</p>
+      <p class="evidence"><b>Credit:</b> the original solver and its paper are other people's work. Mine is the fixes and speedups.</p>
+      
+    </div>
+    <div class="side"><div class="evidence-panel hud"><p class="demo-kicker">The evidence</p><div class="views" role="tablist"><button role="tab" aria-selected="true" data-view="bugs">Before and after</button></div><div class="view active" data-view="bugs"><p class="lede">Five of the nine fixes, as they appear in the code. Pick one.</p>
+      <div id="bugList"></div>
+      <p class="readout" id="bugWhy" aria-live="polite"></p>
+      <p class="tag">Original</p><pre class="before" id="bugBefore"></pre>
+      <p class="tag ok">Fixed</p><pre class="after" id="bugAfter"></pre><p class="source">Abridged from parMDS.cpp (original) and my improved.cpp. "..." marks lines left out.</p></div></div><button class="next" data-next="cvrp">Next project: Parallel CVRP Solver →</button></div>
+  </article>
+</section>
+
+<section id="belt">
+  <h2><span>02</span> Utility belt</h2>
+  <p class="sub">The tools I work with. Pick a pouch, then point at or tap any gadget.</p>
+  <div class="belt">
+    <button class="pouch active" data-key="languages">Languages</button>
+    <button class="pouch" data-key="systems">Systems</button>
+    <button class="buckle" id="buckle" aria-label="Release the bats"><svg><use href="#bat"/></svg></button>
+    <button class="pouch" data-key="performance">Performance</button>
+    <button class="pouch" data-key="tools">Tools</button>
+  </div>
+  <p class="about-pouch" id="aboutPouch"></p>
+  <ul class="gadgets" id="gadgets"></ul>
+  <div class="inspector" aria-live="polite"><b id="gName"></b><span id="gWhat"></span></div>
+</section>
+
+<section id="locker">
+  <h2><span>03</span> Evidence locker</h2>
+  <p class="sub">The code behind the case files.</p>
+  <div class="repos"><a class="tilt glow hud" href="https://github.com/Janay05/cvrp-research" target="_blank" rel="noopener"><small>C++</small><b>CVRP research</b><span>The parallel delivery-route solver from my IIT Madras internship.</span><em>Parallel CVRP Solver · current approach</em><i>Open on GitHub ↗</i></a><a class="tilt glow hud" href="https://github.com/Janay05/Partitioned-Hgs" target="_blank" rel="noopener"><small>C++</small><b>Partitioned-HGS</b><span>My first try: cut the map into small pieces and give each to an existing solver, HGS-CVRP.</span><em>Earlier approach · dropped: weak borders, extra overhead</em><i>Open on GitHub ↗</i></a><a class="tilt glow hud" href="https://github.com/Janay05/itch-book" target="_blank" rel="noopener"><small>C++20</small><b>itch-book</b><span>Rebuilds every NASDAQ stock&rsquo;s order book from a day of real exchange data, checked message by message.</span><em>NASDAQ Order Book</em><i>Open on GitHub ↗</i></a><a class="tilt glow hud" href="https://github.com/Janay05/Lock-Free-MPMC-Ring-Buffer" target="_blank" rel="noopener"><small>C++20</small><b>MPMC ring buffer</b><span>A C++20 queue for passing data between cores, with its benchmarks.</span><em>MPMC Ring Buffer</em><i>Open on GitHub ↗</i></a><a class="tilt glow hud" href="https://github.com/Janay05/Tlb-simulator" target="_blank" rel="noopener"><small>Rust</small><b>TLB simulator</b><span>A Rust model of how processors translate memory addresses.</span><em>Multi-Core TLB Simulator</em><i>Open on GitHub ↗</i></a></div>
+</section>
+
+<section id="origin">
+  <h2><span>04</span> Origin story</h2>
+  <ol class="timeline">
+    <li><time>2024 to 2028</time><h3>B.Tech, Computer Science and Engineering</h3><p>IIIT Naya Raipur · CGPA 8.5/10 after four semesters</p></li>
+    <li><time>Apr to Sep 2026</time><h3>Research intern, IIT Madras (remote)</h3><p>Parallel algorithms for vehicle routing under Prof. Rupesh Nasre</p></li>
+    <li><time>Now</time><h3>Hunting summer 2027 internships</h3><p>Systems software, operating systems and high-performance computing</p></li>
+  </ol>
+</section>
+
+<section id="signal">
+  <button id="light" aria-pressed="false">
+    <svg><use href="#bat"/></svg>
+  </button>
+  <h2>Light the signal</h2>
+  <p class="sub">Got a hard systems problem or an internship? Call.</p>
+  <div class="actions center">
+    <a class="btn gold" href="mailto:janaybhanushali.05@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/janay-bhanushali-52a0ba313/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Janay05" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <footer>A fan-themed personal site. Not affiliated with DC.</footer>
+</section>
+</main>
+
+<script src="app.js"></script>
+<script src="cave.js"></script>
+<script src="evidence.js"></script>
+</body>
+</html>
